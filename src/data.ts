@@ -68,6 +68,18 @@ export const projects: Project[] = [
     ],
   },
   {
+    tag: 'E-commerce',
+    name: 'Ellize Collection',
+    description:
+      'Loja online de moda feminina e masculina com HTML, CSS, JavaScript e Supabase: catálogo, carrinho, login, frete pelo CEP via Melhor Envio, pagamento por Pix, cartão e boleto no Mercado Pago e painel administrativo de estoque, pedidos e relatórios.',
+    image: asset('Projetos/EllizeCollection.jpg'),
+    alt: 'Prévia visual do e-commerce Ellize Collection',
+    links: [
+      { label: 'Ir ao site', href: 'https://ellizecollection.com.br' },
+      { label: 'Ver no GitHub', href: 'https://github.com/patrickvca/ellize-collection' },
+    ],
+  },
+  {
     tag: 'Produtividade',
     name: 'Rotina Pessoal',
     description: 'Aplicação para organizar hábitos, atividades e prioridades do dia a dia com uma experiência direta e amigável.',
