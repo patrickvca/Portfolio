@@ -59,7 +59,7 @@ export const projects: Project[] = [
   {
     tag: 'Desenvolvimento web',
     name: 'Site para psicóloga',
-    description: 'Site usando HTML, CSS E JavaScript para uma psicóloga com links para redes sociais e faqs',
+    description: 'Site em React, TypeScript e Tailwind para uma psicóloga, com SEO, links para redes sociais e FAQs.',
     image: asset('Projetos/SitePsicologia.jpg'),
     alt: 'Previa visual do projeto Site Psicologia',
     links: [
