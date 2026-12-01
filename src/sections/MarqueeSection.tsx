@@ -26,30 +26,33 @@ export default function MarqueeSection() {
     const setOne = rowOne.length * TILE;
     const setTwo = rowTwo.length * TILE;
     const wrap = (value: number, size: number) => ((value % size) + size) % size;
+    const SPEED = 40; // pixels por segundo de movimento automático
     let frame = 0;
+    let drift = 0;
+    let last = performance.now();
 
-    const update = () => {
-      frame = 0;
-      if (!sectionRef.current || !rowOneRef.current || !rowTwoRef.current) return;
-      const sectionTop = sectionRef.current.getBoundingClientRect().top + window.scrollY;
-      const offset = reduced ? 200 : (window.scrollY - sectionTop + window.innerHeight) * 0.3;
-      // O deslocamento dá a volta dentro de uma cópia da lista, então a faixa nunca fica vazia.
-      rowOneRef.current.style.transform = `translateX(${wrap(offset - 200, setOne) - setOne}px)`;
-      rowTwoRef.current.style.transform = `translateX(${-wrap(offset - 200, setTwo)}px)`;
+    const update = (now: number) => {
+      // Limita o salto quando a aba volta de segundo plano.
+      drift += (Math.min(now - last, 100) / 1000) * SPEED;
+      last = now;
+      if (rowOneRef.current && rowTwoRef.current) {
+        // Só o tempo move a faixa: a rolagem da página não interfere na velocidade.
+        const offset = drift - 200;
+        // O deslocamento dá a volta dentro de uma cópia da lista, então a faixa nunca fica vazia.
+        rowOneRef.current.style.transform = `translateX(${wrap(offset, setOne) - setOne}px)`;
+        rowTwoRef.current.style.transform = `translateX(${-wrap(offset, setTwo)}px)`;
+      }
+      frame = requestAnimationFrame(update);
     };
 
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
+    if (reduced) {
+      // Quem pediu menos movimento no sistema vê a faixa parada.
+      if (rowOneRef.current) rowOneRef.current.style.transform = `translateX(${-setOne}px)`;
+      return;
+    }
 
-    update();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('resize', onScroll);
-      cancelAnimationFrame(frame);
-    };
+    frame = requestAnimationFrame(update);
+    return () => cancelAnimationFrame(frame);
   }, []);
 
   return (
