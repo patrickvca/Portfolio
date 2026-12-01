@@ -1,7 +1,7 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import type { MotionValue } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import FadeIn from '../components/FadeIn';
 import { GhostButton } from '../components/Buttons';
 import { projects } from '../data';
@@ -9,14 +9,29 @@ import type { Project } from '../data';
 
 type CardProps = { project: Project; index: number; total: number; progress: MotionValue<number> };
 
+// O empilhamento só vale a partir de 768px; no celular os cards ficam em lista normal.
+const STACK_QUERY = '(min-width: 768px)';
+
+function useStacked() {
+  const [stacked, setStacked] = useState(() => window.matchMedia(STACK_QUERY).matches);
+  useEffect(() => {
+    const media = window.matchMedia(STACK_QUERY);
+    const onChange = () => setStacked(media.matches);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
+  }, []);
+  return stacked;
+}
+
 function ProjectCard({ project, index, total, progress }: CardProps) {
+  const stacked = useStacked();
   const targetScale = 1 - (total - 1 - index) * 0.03;
   const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
 
   return (
-    <div className="sticky top-24 h-[85vh] md:top-32">
+    <div className="mb-6 md:sticky md:top-32 md:mb-0 md:h-[85vh]">
       <motion.article
-        style={{ scale, top: `${index * 14}px` }}
+        style={stacked ? { scale, top: `${index * 14}px` } : undefined}
         className="relative origin-top rounded-[40px] border-2 border-mist bg-ink p-4 sm:rounded-[50px] sm:p-6 md:rounded-[60px] md:p-8"
       >
         <div className="grid items-center gap-5 md:grid-cols-[2fr_3fr] md:gap-8">
@@ -48,7 +63,7 @@ function ProjectCard({ project, index, total, progress }: CardProps) {
             src={project.image}
             alt={project.alt}
             loading="lazy"
-            className="aspect-[16/10] w-full rounded-[32px] object-cover sm:rounded-[40px] md:rounded-[48px]"
+            className="order-first aspect-[16/10] w-full rounded-[32px] object-cover sm:rounded-[40px] md:order-none md:rounded-[48px]"
           />
         </div>
       </motion.article>

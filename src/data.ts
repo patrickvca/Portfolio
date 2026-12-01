@@ -51,10 +51,15 @@ export const projects: Project[] = [
   {
     tag: 'Dados',
     name: 'App Finanças',
-    description: 'Aplicação para controle financeiro pessoal, com organização de dados e leitura clara de entradas e despesas.',
+    description:
+      'Aplicativo para controle financeiro pessoal no Android (em breve na Play Store) e no Windows, com organização de dados e leitura clara de entradas e despesas.',
     image: asset('Projetos/AppFinancas.jpg'),
-    alt: 'Previa visual do projeto App Financas',
-    links: [{ label: 'Ver no GitHub', href: 'https://github.com/patrickvca/app-PlanejamentoFinanceiro' }],
+    alt: 'Tela de login do aplicativo Finance',
+    links: [
+      { label: 'Ir ao site', href: 'https://soufinance.com.br' },
+      { label: 'Ver projeto no YouTube', href: 'https://youtu.be/NEHY5rgb3S4' },
+      { label: 'Ver no GitHub', href: 'https://github.com/patrickvca/app-PlanejamentoFinanceiro' },
+    ],
   },
   {
     tag: 'Desenvolvimento web',
