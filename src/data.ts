@@ -46,7 +46,7 @@ export const projects: Project[] = [
     description: 'Chatbot para WhatsApp que automatiza atendimentos e pode ser utilizado por qualquer pessoa ou empresa.',
     image: asset('Projetos/ChatBot.jpg'),
     alt: 'Prévia visual do chatbot para WhatsApp',
-    links: [],
+    links: [{ label: 'Ver projeto no YouTube', href: 'https://youtu.be/5eoh_4ekHZo' }],
   },
   {
     tag: 'Automacao',
