@@ -1,10 +1,11 @@
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
-import { certificates, projects } from '../data';
+import { projects } from '../data';
 
 const TILE = 420 + 12;
 const rowOne = projects.map((project) => project.image);
-const rowTwo = certificates.map((certificate) => certificate.image);
+// A segunda linha repete os projetos em ordem inversa; certificados ficam na página própria.
+const rowTwo = [...rowOne].reverse();
 
 function Row({ list, rowRef }: { list: string[]; rowRef: RefObject<HTMLDivElement> }) {
   return (

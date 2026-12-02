@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import FadeIn from '../components/FadeIn';
 import Magnet from '../components/Magnet';
 import { ContactButton } from '../components/Buttons';
-import { heroText, images, navLinks } from '../data';
+import { heroText, images, navLinks, whatsappLink } from '../data';
 
 const linkClass = 'font-medium uppercase tracking-wider text-mist transition-opacity duration-200 hover:opacity-70';
 
@@ -88,7 +88,9 @@ export default function HeroSection() {
           </p>
         </FadeIn>
         <FadeIn delay={0.5} y={20}>
-          <ContactButton href="#contato">Fale comigo</ContactButton>
+          <ContactButton href={whatsappLink()} external>
+            Solicitar orçamento
+          </ContactButton>
         </FadeIn>
       </div>
     </header>

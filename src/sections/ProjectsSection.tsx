@@ -29,6 +29,9 @@ function ProjectCard({ project, index, total, progress }: CardProps) {
   const scale = useTransform(progress, [index / total, 1], [1, targetScale]);
 
   return (
+    <>
+    {/* Âncora fora do elemento fixo: marca a posição real do card para os links de Ver exemplos. */}
+    <span id={`projeto-${project.id}`} aria-hidden="true" className="block scroll-mt-6 md:scroll-mt-32" />
     <div className="mb-6 md:sticky md:top-32 md:mb-0 md:h-[85vh]">
       <motion.article
         style={stacked ? { scale, top: `${index * 14}px` } : undefined}
@@ -68,6 +71,7 @@ function ProjectCard({ project, index, total, progress }: CardProps) {
         </div>
       </motion.article>
     </div>
+    </>
   );
 }
 

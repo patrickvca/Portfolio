@@ -1,10 +1,12 @@
 import HeroSection from './sections/HeroSection';
 import MarqueeSection from './sections/MarqueeSection';
 import AboutSection from './sections/AboutSection';
-import SkillsSection from './sections/SkillsSection';
+import ServicesSection from './sections/ServicesSection';
+import BenefitsSection from './sections/BenefitsSection';
 import ProjectsSection from './sections/ProjectsSection';
-import CertificatesSection from './sections/CertificatesSection';
+import ProcessSection from './sections/ProcessSection';
 import ContactSection from './sections/ContactSection';
+import WhatsAppButton from './components/WhatsAppButton';
 
 export default function App() {
   return (
@@ -13,11 +15,13 @@ export default function App() {
       <main>
         <MarqueeSection />
         <AboutSection />
-        <SkillsSection />
+        <ServicesSection />
+        <BenefitsSection />
         <ProjectsSection />
-        <CertificatesSection />
+        <ProcessSection />
         <ContactSection />
       </main>
+      <WhatsAppButton afterHero />
     </div>
   );
 }

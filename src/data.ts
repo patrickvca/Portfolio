@@ -1,36 +1,93 @@
 const asset = (path: string) => `${import.meta.env.BASE_URL}${path}`;
 
+const WHATSAPP_NUMBER = '5577988559768';
+
+// Todo pedido de orçamento abre o WhatsApp com uma mensagem pronta.
+export function whatsappLink(subject?: string) {
+  const text = subject
+    ? `Olá, Patrick! Vim pelo seu portfólio e gostaria de um orçamento de ${subject}.`
+    : 'Olá, Patrick! Vim pelo seu portfólio e gostaria de solicitar um orçamento.';
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+}
+
 export const navLinks = [
   { label: 'Sobre', href: '#sobre' },
-  { label: 'Habilidades', href: '#habilidades' },
+  { label: 'Serviços', href: '#servicos' },
   { label: 'Projetos', href: '#projetos' },
-  { label: 'Certificados', href: '#certificados' },
+  { label: 'Como funciona', href: '#como-funciona' },
   { label: 'Contato', href: '#contato' },
 ];
 
-export const heroText =
-  'Construo soluções práticas com Python, Java, C++, machine learning e bancos de dados relacionais.';
+export const heroText = 'Crio sites, lojas virtuais, sistemas e automações para deixar o seu negócio mais prático.';
+
+export const location = 'Vitória da Conquista (BA) · Atendimento em todo o Brasil';
 
 export const about = {
-  subtitle: 'Perfil técnico com olhar de produto',
+  subtitle: 'Tecnologia que resolve problemas reais',
   paragraphs: [
-    'Sou Patrick, desenvolvedor interessado em criar sistemas que simplificam rotinas, organizam dados e entregam uma experiência agradável para quem usa. Gosto de unir lógica, automação e interfaces bem resolvidas para tirar ideias do papel.',
-    'Tenho base em Python, desenvolvimento web, Java, C++, machine learning e bancos relacionais, além de inglês avançado para estudar documentação, acompanhar conteúdos técnicos e colaborar em contextos internacionais.',
+    'Sou Patrick Oliveira, desenvolvedor de software em Vitória da Conquista, na Bahia. Ajudo empresas e profissionais a resolver problemas do dia a dia com tecnologia: sites que trazem clientes, lojas virtuais que vendem todos os dias, sistemas que organizam a rotina e automações que poupam tempo.',
+    'Atendo todo o Brasil de forma online, com conversa direta pelo WhatsApp e explicações sem termos técnicos. Você me conta o que precisa e eu cuido da parte difícil.',
   ],
 };
 
-export const skills = [
-  { name: 'Python', description: 'Scripts, automações, análise de dados e lógica de aplicações.' },
-  { name: 'Desenvolvimento web', description: 'Interfaces responsivas, páginas institucionais e aplicações para navegador.' },
-  { name: 'Automação', description: 'Fluxos que reduzem tarefas repetitivas e tornam processos mais eficientes.' },
-  { name: 'C++', description: 'Fundamentos sólidos de programação, desempenho e estrutura de dados.' },
-  { name: 'Machine learning', description: 'Modelos, classificação, recomendação e experimentos com dados.' },
-  { name: 'Bancos relacionais', description: 'SQL, modelagem, consultas e organização consistente de informações.' },
-  { name: 'ChatBots', description: 'ChatBots para atendimento automatizado e interação com usuários.' },
-  { name: 'Inglês avançado', description: 'Leitura técnica, comunicação profissional e aprendizado por documentação.' },
+export type Service = {
+  icon: 'site' | 'store' | 'system' | 'bot';
+  name: string;
+  description: string;
+  subject: string;
+  // id do projeto mostrado em Ver exemplos
+  example: string;
+};
+
+export const services: Service[] = [
+  {
+    icon: 'site',
+    name: 'Sites e landing pages',
+    description: 'Site profissional para apresentar o seu trabalho, aparecer no Google e levar clientes direto para o seu WhatsApp.',
+    subject: 'um site',
+    example: 'psicologa',
+  },
+  {
+    icon: 'store',
+    name: 'Lojas virtuais',
+    description: 'Loja online com catálogo, carrinho, cálculo de frete e pagamento por Pix, cartão ou boleto, pronta para vender todos os dias.',
+    subject: 'uma loja virtual',
+    example: 'ellize',
+  },
+  {
+    icon: 'system',
+    name: 'Sistemas e aplicativos',
+    description: 'Sistemas e aplicativos para Android e Windows que organizam clientes, vendas, estoque ou finanças em um só lugar.',
+    subject: 'um sistema ou aplicativo',
+    example: 'finance',
+  },
+  {
+    icon: 'bot',
+    name: 'Chatbots e automações',
+    description: 'Atendimento automático no WhatsApp e automação de tarefas repetitivas, para você ganhar tempo e não perder clientes.',
+    subject: 'um chatbot ou automação',
+    example: 'chatbot',
+  },
+];
+
+export const benefits = [
+  { name: 'Ajudo a solucionar problemas', description: 'Entendo o que atrapalha a sua rotina e proponho a solução certa, sem complicação.' },
+  { name: 'Torno seu dia a dia mais prático', description: 'Tarefas repetitivas passam a ser feitas sozinhas, e você ganha tempo para o que importa.' },
+  { name: 'Coloco seu negócio na internet', description: 'Um site ou loja bonita, rápida e fácil de encontrar, que funciona bem no celular.' },
+  { name: 'Atendo seus clientes a qualquer hora', description: 'Um chatbot no WhatsApp responde dúvidas e recebe pedidos mesmo quando você não está disponível.' },
+  { name: 'Organizo suas informações', description: 'Clientes, vendas, estoque e finanças reunidos em um só lugar, fáceis de consultar.' },
+  { name: 'Falo a sua língua', description: 'Explico tudo de forma simples e mantenho você informado em cada etapa.' },
+];
+
+export const steps = [
+  { name: 'Conversa', description: 'Você me conta pelo WhatsApp o que precisa e qual problema quer resolver.' },
+  { name: 'Orçamento', description: 'Envio uma proposta clara, com o que será feito e o prazo, sem compromisso.' },
+  { name: 'Desenvolvimento', description: 'Construo a solução e mostro o andamento para você acompanhar e opinar.' },
+  { name: 'Entrega e suporte', description: 'Coloco tudo no ar, explico como usar e continuo disponível para ajustes.' },
 ];
 
 export type Project = {
+  id: string;
   tag: string;
   name: string;
   description: string;
@@ -41,30 +98,32 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    id: 'chatbot',
     tag: 'Chatbot',
     name: 'Chatbot para WhatsApp',
-    description: 'Chatbot para WhatsApp que automatiza atendimentos e pode ser utilizado por qualquer pessoa ou empresa.',
+    description: 'Atendimento automático no WhatsApp que responde clientes e organiza os contatos, podendo ser usado por qualquer pessoa ou empresa.',
     image: asset('Projetos/ChatBot.jpg'),
     alt: 'Prévia visual do chatbot para WhatsApp',
     links: [{ label: 'Ver projeto no YouTube', href: 'https://youtu.be/5eoh_4ekHZo' }],
   },
   {
-    tag: 'Dados',
+    id: 'finance',
+    tag: 'Aplicativo',
     name: 'App Finanças',
     description:
       'Aplicativo para controle financeiro pessoal no Android (em breve na Play Store) e no Windows, com organização de dados e leitura clara de entradas e despesas.',
     image: asset('Projetos/AppFinancas.jpg'),
     alt: 'Tela de login do aplicativo Finance',
     links: [
-      { label: 'Ir ao site', href: 'https://soufinance.com.br' },
       { label: 'Ver projeto no YouTube', href: 'https://youtu.be/NEHY5rgb3S4' },
       { label: 'Ver no GitHub', href: 'https://github.com/patrickvca/app-PlanejamentoFinanceiro' },
     ],
   },
   {
-    tag: 'Desenvolvimento web',
+    id: 'psicologa',
+    tag: 'Site',
     name: 'Site para psicóloga',
-    description: 'Site em React, TypeScript e Tailwind para uma psicóloga, com SEO, links para redes sociais e FAQs.',
+    description: 'Site profissional para psicóloga, com apresentação, dúvidas frequentes e agendamento direto pelo WhatsApp, preparado para ser encontrado no Google.',
     image: asset('Projetos/SitePsicologia.jpg'),
     alt: 'Previa visual do projeto Site Psicologia',
     links: [
@@ -73,10 +132,21 @@ export const projects: Project[] = [
     ],
   },
   {
-    tag: 'E-commerce',
+    id: 'finance-site',
+    tag: 'Landing page',
+    name: 'Landing page do Finance',
+    description:
+      'Landing page do aplicativo Finance, que apresenta os recursos, os planos, a segurança e as dúvidas frequentes e leva o visitante direto para baixar o app.',
+    image: asset('Projetos/FinanceSite.jpg'),
+    alt: 'Página inicial do site do aplicativo Finance',
+    links: [{ label: 'Ir ao site', href: 'https://soufinance.com.br' }],
+  },
+  {
+    id: 'ellize',
+    tag: 'Loja virtual',
     name: 'Ellize Collection',
     description:
-      'Loja online de moda feminina e masculina com HTML, CSS, JavaScript e Supabase: catálogo, carrinho, login, frete pelo CEP via Melhor Envio, pagamento por Pix, cartão e boleto no Mercado Pago e painel administrativo de estoque, pedidos e relatórios.',
+      'Loja virtual de moda com catálogo, carrinho, frete calculado pelo CEP, pagamento por Pix, cartão e boleto e um painel para a loja controlar estoque, pedidos e relatórios.',
     image: asset('Projetos/EllizeCollection.jpg'),
     alt: 'Prévia visual do e-commerce Ellize Collection',
     links: [
@@ -85,28 +155,22 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'rotina',
     tag: 'Produtividade',
     name: 'Rotina Pessoal',
-    description: 'Aplicação para organizar hábitos, atividades e prioridades do dia a dia com uma experiência direta e amigável.',
+    description: 'Aplicação para organizar hábitos, atividades e prioridades do dia a dia, com envio da rotina pelo WhatsApp.',
     image: asset('Projetos/RotinaPessoal.jpg'),
     alt: 'Previa visual do projeto Rotina Pessoal',
     links: [{ label: 'Ver no GitHub', href: 'https://github.com/patrickvca/app-RotinaPessoal' }],
   },
   {
-    tag: 'Automacao',
-    name: 'Automação Estágio',
-    description: 'Script Tampermonkey em JavaScript que captura dados de atendimentos em um sistema web e preenche automaticamente um formulário de ocorrencia em outro portal.',
+    id: 'automacao',
+    tag: 'Automação',
+    name: 'Automação de atendimentos',
+    description: 'Automação que captura dados de atendimentos em um sistema web e preenche sozinha um formulário em outro portal, acabando com a digitação repetida.',
     image: asset('Projetos/Automacao.jpg'),
-    alt: 'Previa visual do projeto Automacao Estagio',
+    alt: 'Prévia visual da automação de atendimentos',
     links: [{ label: 'Ver no GitHub', href: 'https://github.com/patrickvca/AutomacaoEstagio' }],
-  },
-  {
-    tag: 'Web',
-    name: 'Site Pizzaria',
-    description: 'Site para delivery de pizzaria, com apresentação de produtos, vinculação a banco de dados local e processo de pedido simplificado.',
-    image: asset('Projetos/SitePizzaria.jpg'),
-    alt: 'Previa visual do projeto Site Pizzaria',
-    links: [{ label: 'Ver no GitHub', href: 'https://github.com/patrickvca/DeliveryPizzaria' }],
   },
 ];
 
@@ -128,12 +192,15 @@ export const certificates = [
   { name: 'Redes de computadores', category: 'redes', image: asset('Certificados/CertificadoRedes.jpg'), alt: 'Certificado de redes de computadores' },
 ];
 
+export const certificatesPage = asset('certificados.html');
+export const homePage = asset('');
+
 export const contact = {
-  heading: 'Vamos conversar sobre tecnologia, dados e automação.',
+  heading: 'Vamos tirar sua ideia do papel?',
+  text: 'Conte o que você precisa e receba um orçamento sem compromisso pelo WhatsApp.',
   linkedin: 'https://www.linkedin.com/in/patrick-oliveirag/',
   github: 'https://github.com/patrickvca',
   email: 'mailto:paatrickolv19@gmail.com',
-  whatsapp: 'https://wa.me/5577988559768',
 };
 
 export const images = {

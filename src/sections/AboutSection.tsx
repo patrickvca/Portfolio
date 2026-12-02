@@ -1,7 +1,7 @@
 import AnimatedText from '../components/AnimatedText';
 import FadeIn from '../components/FadeIn';
-import { ContactButton } from '../components/Buttons';
-import { about, images } from '../data';
+import { ContactButton, GhostButton } from '../components/Buttons';
+import { about, certificatesPage, images, location, whatsappLink } from '../data';
 
 const corners = [
   { src: images.objects.code, className: 'left-[1%] top-[4%] w-[120px] sm:left-[2%] sm:w-[160px] md:left-[4%] md:w-[210px]', delay: 0.1, x: -80 },
@@ -33,9 +33,15 @@ export default function AboutSection() {
             {about.paragraphs.map((paragraph) => (
               <AnimatedText key={paragraph} text={paragraph} className="font-medium leading-relaxed text-mist [font-size:clamp(1rem,2vw,1.35rem)]" />
             ))}
+            <p className="text-sm font-light uppercase tracking-widest text-mist/70">{location}</p>
           </div>
         </div>
-        <ContactButton href="#contato">Fale comigo</ContactButton>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <ContactButton href={whatsappLink()} external>
+            Solicitar orçamento
+          </ContactButton>
+          <GhostButton href={certificatesPage}>Certificados</GhostButton>
+        </div>
       </div>
     </section>
   );
