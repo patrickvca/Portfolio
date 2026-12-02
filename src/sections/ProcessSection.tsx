@@ -26,7 +26,7 @@ export default function ProcessSection() {
       </ol>
 
       <div className="mt-12 flex justify-center md:mt-16">
-        <ContactButton href={whatsappLink()} external>
+        <ContactButton href={whatsappLink()} external whatsapp>
           Solicitar orçamento
         </ContactButton>
       </div>

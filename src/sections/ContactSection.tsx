@@ -19,7 +19,7 @@ export default function ContactSection() {
         </p>
       </FadeIn>
       <FadeIn delay={0.2} y={20} className="flex flex-wrap items-center justify-center gap-3">
-        <ContactButton href={whatsappLink()} external>
+        <ContactButton href={whatsappLink()} external whatsapp>
           Solicitar orçamento
         </ContactButton>
         <GhostButton href={contact.email}>E-mail</GhostButton>

@@ -37,7 +37,7 @@ export default function AboutSection() {
           </div>
         </div>
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <ContactButton href={whatsappLink()} external>
+          <ContactButton href={whatsappLink()} external whatsapp>
             Solicitar orçamento
           </ContactButton>
           <GhostButton href={certificatesPage}>Certificados</GhostButton>

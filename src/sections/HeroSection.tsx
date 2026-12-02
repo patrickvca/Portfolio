@@ -88,7 +88,7 @@ export default function HeroSection() {
           </p>
         </FadeIn>
         <FadeIn delay={0.5} y={20}>
-          <ContactButton href={whatsappLink()} external>
+          <ContactButton href={whatsappLink()} external whatsapp>
             Solicitar orçamento
           </ContactButton>
         </FadeIn>
