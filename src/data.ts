@@ -120,6 +120,17 @@ export const projects: Project[] = [
     ],
   },
   {
+    id: 'crm',
+    tag: 'Sistema',
+    name: 'CRM',
+    description:
+      'CRM para equipes de vendas, com funil de negócios, contatos e empresas, agenda de atividades, catálogo de produtos, relatórios com previsão de receita, metas da equipe e conversas abertas direto no WhatsApp Web.',
+    image: asset('Projetos/CRM.jpg'),
+    alt: 'Painel de vendas do CRM',
+    // O link do vídeo no YouTube entra aqui quando estiver gravado.
+    links: [],
+  },
+  {
     id: 'psicologa',
     tag: 'Site',
     name: 'Site para psicóloga',
