@@ -4,7 +4,7 @@ import { contact, location, whatsappLink } from '../data';
 
 export default function ContactSection() {
   return (
-    <section id="contato" className="relative z-10 flex flex-col items-center gap-8 bg-ink px-5 pb-28 pt-10 text-center sm:px-8 md:gap-10 md:px-10 md:pb-32">
+    <section id="contato" className="relative z-10 flex flex-col items-center gap-8 px-5 pb-28 pt-10 text-center sm:px-8 md:gap-10 md:px-10 md:pb-32">
       <FadeIn delay={0} y={20}>
         <p className="font-medium uppercase tracking-widest text-mist">Contato</p>
       </FadeIn>

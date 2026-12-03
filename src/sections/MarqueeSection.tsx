@@ -57,7 +57,7 @@ export default function MarqueeSection() {
   }, []);
 
   return (
-    <section ref={sectionRef} aria-hidden="true" className="flex flex-col gap-3 overflow-hidden bg-ink pb-10 pt-24 sm:pt-32 md:pt-40">
+    <section ref={sectionRef} aria-hidden="true" className="flex flex-col gap-3 overflow-hidden pb-10 pt-12 sm:pt-16 md:pt-20">
       <Row list={rowOne} rowRef={rowOneRef} />
       <Row list={rowTwo} rowRef={rowTwoRef} />
     </section>

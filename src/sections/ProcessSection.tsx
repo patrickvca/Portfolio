@@ -4,7 +4,7 @@ import { steps, whatsappLink } from '../data';
 
 export default function ProcessSection() {
   return (
-    <section id="como-funciona" className="relative z-10 bg-ink px-5 pb-24 sm:px-8 md:px-10 md:pb-32">
+    <section id="como-funciona" className="relative z-10 px-5 pb-24 sm:px-8 md:px-10 md:pb-32">
       <FadeIn delay={0} y={40}>
         <h2 className="hero-heading mb-14 text-center font-black uppercase leading-none tracking-tight md:mb-20" style={{ fontSize: 'clamp(2.6rem, 10vw, 140px)' }}>
           Como funciona

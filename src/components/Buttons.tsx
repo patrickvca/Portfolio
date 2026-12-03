@@ -5,7 +5,7 @@ type LinkProps = { href: string; external?: boolean; children: ReactNode };
 
 const externalProps = { target: '_blank', rel: 'noopener' };
 
-// whatsapp: mostra o logo num círculo verde e deixa o texto quebrar sem sobrar espaço no celular.
+// whatsapp: botão azul com o logo do WhatsApp num círculo de vidro, que quebra o texto sem sobrar espaço no celular.
 export function ContactButton({ href, external, whatsapp, children }: LinkProps & { whatsapp?: boolean }) {
   return (
     <a

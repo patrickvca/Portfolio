@@ -18,7 +18,17 @@ export const navLinks = [
   { label: 'Contato', href: '#contato' },
 ];
 
-export const heroText = 'Crio sites, lojas virtuais, sistemas e automações para deixar o seu negócio mais prático.';
+// Frase de apresentação: cada área leva ao projeto de exemplo correspondente.
+export const intro = {
+  before: 'Crio',
+  links: [
+    { label: 'sites', href: '#projeto-psicologa' },
+    { label: 'lojas virtuais', href: '#projeto-ellize' },
+    { label: 'sistemas', href: '#projeto-finance' },
+    { label: 'automações', href: '#projeto-chatbot' },
+  ],
+  after: 'para deixar o seu negócio mais prático.',
+};
 
 export const location = 'Vitória da Conquista (BA) · Atendimento em todo o Brasil';
 
