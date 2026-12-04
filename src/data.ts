@@ -114,7 +114,7 @@ export const projects: Project[] = [
     description: 'Atendimento automático no WhatsApp que responde clientes e organiza os contatos, podendo ser usado por qualquer pessoa ou empresa.',
     image: asset('Projetos/ChatBot.jpg'),
     alt: 'Prévia visual do chatbot para WhatsApp',
-    links: [{ label: 'Ver projeto no YouTube', href: 'https://youtu.be/5eoh_4ekHZo' }],
+    links: [{ label: 'Ver projeto no YouTube', href: 'https://youtu.be/wBjbv9S2FhU' }],
   },
   {
     id: 'finance',
@@ -125,7 +125,7 @@ export const projects: Project[] = [
     image: asset('Projetos/AppFinancas.jpg'),
     alt: 'Tela de login do aplicativo Finance',
     links: [
-      { label: 'Ver projeto no YouTube', href: 'https://youtu.be/NEHY5rgb3S4' },
+      { label: 'Ver projeto no YouTube', href: 'https://youtu.be/Bfk0SqZ5htw' },
       { label: 'Ver no GitHub', href: 'https://github.com/patrickvca/app-PlanejamentoFinanceiro' },
     ],
   },
