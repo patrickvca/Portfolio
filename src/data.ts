@@ -225,6 +225,7 @@ export const contact = {
 
 export const images = {
   portrait: asset('images/caricatura.webp'),
+  logo: asset('logo-po.png'),
   objects: {
     code: asset('images/objeto-codigo.webp'),
     terminal: asset('images/objeto-terminal.webp'),

@@ -5,6 +5,15 @@ import { images, navLinks } from '../data';
 
 const linkClass = 'font-medium uppercase tracking-wider text-mist transition-opacity duration-200 hover:opacity-70';
 
+// Logo PO no canto do menu; leva de volta ao topo.
+function Logo() {
+  return (
+    <a href="#inicio" aria-label="Patrick Oliveira, voltar ao início" className="shrink-0 transition-opacity duration-200 hover:opacity-80">
+      <img src={images.logo} alt="" width={320} height={248} className="block h-10 w-auto md:h-12" draggable={false} />
+    </a>
+  );
+}
+
 function Navbar() {
   const [open, setOpen] = useState(false);
 
@@ -19,15 +28,19 @@ function Navbar() {
 
   return (
     <nav aria-label="Navegação principal" className="relative px-6 pt-6 md:px-10 md:pt-8">
-      <div className="hidden items-center justify-between sm:flex">
-        {navLinks.map((link) => (
-          <a key={link.href} href={link.href} className={`${linkClass} text-sm md:text-lg lg:text-[1.4rem]`}>
-            {link.label}
-          </a>
-        ))}
+      <div className="hidden items-center gap-6 sm:flex md:gap-10">
+        <Logo />
+        <div className="flex flex-1 items-center justify-between">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href} className={`${linkClass} text-sm md:text-lg lg:text-[1.4rem]`}>
+              {link.label}
+            </a>
+          ))}
+        </div>
       </div>
 
-      <div className="flex justify-end sm:hidden">
+      <div className="flex items-center justify-between sm:hidden">
+        <Logo />
         <button
           type="button"
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
