@@ -36,7 +36,7 @@ export function ContactButton({ href, external, whatsapp, children }: LinkProps 
           >
             <WhatsAppIcon className="h-5 w-5 text-white drop-shadow-[0_1px_1px_rgba(2,11,31,0.45)] sm:h-[22px] sm:w-[22px]" />
           </span>
-          <span className="w-min text-left leading-tight sm:w-auto sm:whitespace-nowrap">{children}</span>
+          <span className="text-left leading-tight sm:whitespace-nowrap">{children}</span>
         </>
       ) : (
         children

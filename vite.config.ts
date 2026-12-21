@@ -1,18 +1,12 @@
-import { resolve } from 'node:path';
+import { fileURLToPath, URL } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 // Caminhos relativos: o site publicado fica em /Portfolio/ no GitHub Pages.
-// Duas páginas: a inicial e a de certificados.
+// O currículo e os certificados ficam no repositório Curriculo.
 export default defineConfig({
   base: './',
   plugins: [react()],
-  build: {
-    rollupOptions: {
-      input: {
-        main: resolve(__dirname, 'index.html'),
-        certificados: resolve(__dirname, 'certificados.html'),
-      },
-    },
-  },
+  // Alias do padrão shadcn: '@/components/ui/...' aponta para src/.
+  resolve: { alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) } },
 });

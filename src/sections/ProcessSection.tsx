@@ -1,15 +1,12 @@
 import FadeIn from '../components/FadeIn';
+import SectionHeading from '../components/SectionHeading';
 import { ContactButton } from '../components/Buttons';
 import { steps, whatsappLink } from '../data';
 
 export default function ProcessSection() {
   return (
-    <section id="como-funciona" className="relative z-10 px-5 pb-24 sm:px-8 md:px-10 md:pb-32">
-      <FadeIn delay={0} y={40}>
-        <h2 className="hero-heading mb-14 text-center font-black uppercase leading-none tracking-tight md:mb-20" style={{ fontSize: 'clamp(2.6rem, 10vw, 140px)' }}>
-          Como funciona
-        </h2>
-      </FadeIn>
+    <section id="como-funciona" className="relative z-10 px-5 py-20 sm:px-8 md:px-10 md:py-28">
+      <SectionHeading eyebrow="Passo a passo" title="Como funciona" />
 
       <ol className="mx-auto grid max-w-6xl gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, index) => (
@@ -27,7 +24,7 @@ export default function ProcessSection() {
 
       <div className="mt-12 flex justify-center md:mt-16">
         <ContactButton href={whatsappLink()} external whatsapp>
-          Solicitar orçamento
+          Pedir orçamento
         </ContactButton>
       </div>
     </section>
