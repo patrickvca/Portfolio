@@ -173,7 +173,10 @@ export const catalog: CatalogProject[] = [
       'Cardápio online com pedidos para entrega e retirada: produtos com opções e adicionais, sacola, frete pelo CEP, Pix e cartão, cartão fidelidade e painel da loja com pedidos em tempo real e relatórios.',
     image: asset('Projetos/CardapioDigital.jpg'),
     alt: 'Página inicial do cardápio digital da loja de exemplo Restaurante & Pizzaria',
-    links: [{ label: 'Ver o cardápio', href: 'https://cardapiodigital-demo.vercel.app' }],
+    links: [
+      { label: 'Ver o cardápio', href: 'https://cardapiodigital-demo.vercel.app' },
+      { label: 'Assistir à demonstração', href: 'https://youtu.be/G1TkdAwXsXo' },
+    ],
   },
   {
     id: 'agencia',
