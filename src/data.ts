@@ -209,7 +209,6 @@ export const catalog: CatalogProject[] = [
     alt: 'Tela de login do aplicativo Finance',
     links: [
       { label: 'Assistir à demonstração', href: 'https://youtu.be/Bfk0SqZ5htw' },
-      { label: 'Código', href: 'https://github.com/patrickvca/app-PlanejamentoFinanceiro' },
     ],
   },
   {
