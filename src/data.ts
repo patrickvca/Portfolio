@@ -206,7 +206,7 @@ export const catalog: CatalogProject[] = [
     name: 'App Finance',
     description: 'Aplicativo de controle financeiro pessoal para Android e Windows, com entradas, despesas e relatórios fáceis de entender.',
     image: asset('Projetos/AppFinancas.jpg'),
-    alt: 'Tela de login do aplicativo Finance',
+    alt: 'App Finance em três celulares, no tema escuro: contas e cartões, saldo do mês e investimentos',
     links: [
       { label: 'Assistir à demonstração', href: 'https://youtu.be/m88eqnyhNPg' },
     ],
