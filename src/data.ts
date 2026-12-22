@@ -128,17 +128,17 @@ export const clientProjects: ClientProject[] = [
     image: asset('Projetos/DestaqueCRM.webp'),
     alt: 'Arte do CRM sob medida: painel com funil de vendas, agenda da equipe e relatórios',
     square: true,
-    link: { label: 'Assistir à demonstração', href: 'https://youtu.be/qnz6DbZeXzc' },
+    link: { label: 'Assistir à demonstração', href: 'https://youtu.be/VWc2Mdt3Ra0' },
   },
   {
     id: 'chatbot',
     tag: 'Automação · WhatsApp',
     name: 'Chatbot para WhatsApp',
-    delivered: 'Atendimento automático com IA, 24 horas: responde clientes na hora, recebe pedidos e organiza os contatos, com painel para gerenciar os assistentes.',
+    delivered: 'Atendimento automático com IA, 24 horas: responde clientes na hora, agenda horários e organiza os contatos, com painel para gerenciar os assistentes.',
     image: asset('Projetos/DestaqueChatbot.webp'),
     alt: 'Arte do chatbot para WhatsApp: painel de assistentes com IA',
     square: true,
-    link: { label: 'Assistir à demonstração', href: 'https://youtu.be/wBjbv9S2FhU' },
+    link: { label: 'Assistir à demonstração', href: 'https://youtu.be/-SzZYPWcShQ' },
   },
 ];
 
@@ -208,7 +208,7 @@ export const catalog: CatalogProject[] = [
     image: asset('Projetos/AppFinancas.jpg'),
     alt: 'Tela de login do aplicativo Finance',
     links: [
-      { label: 'Assistir à demonstração', href: 'https://youtu.be/Bfk0SqZ5htw' },
+      { label: 'Assistir à demonstração', href: 'https://youtu.be/m88eqnyhNPg' },
     ],
   },
   {
